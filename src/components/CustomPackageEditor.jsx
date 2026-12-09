@@ -1,5 +1,5 @@
 import React from "react";
-import { FileText, Trash2, Check, Plus, Minus, ShoppingCart, ArrowDown, Sparkles, Calendar, User, CreditCard, Building, ShieldCheck, Tag } from "lucide-react";
+import { FileText, Trash2, Check, Plus, Minus, ShoppingCart, ArrowDown, Sparkles, Calendar, User, CreditCard, Tag, ClipboardList, RotateCcw } from "lucide-react";
 
 const CustomPackageEditor = ({
   items,
@@ -24,6 +24,10 @@ const CustomPackageEditor = ({
   bankDetails = [],
   includeGallery,
   onIncludeGalleryChange,
+  includePaymentTerms,
+  onIncludePaymentTermsChange,
+  paymentTerms = "",
+  onPaymentTermsChange,
   discount,
   onDiscountChange,
   advance,
@@ -35,6 +39,24 @@ const CustomPackageEditor = ({
 }) => {
   const hasItems = items.length > 0;
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const netTotal = totalAfterDiscount || 0;
+  const advance20 = Math.round(netTotal * 0.2);
+  const balance80 = Math.max(netTotal - advance20, 0);
+
+  const paymentSamples = [
+    {
+      label: "20% Before / 80% After",
+      text: "20% advance payment is required before the event to confirm the booking, and the remaining 80% balance is payable after the event.",
+    },
+    {
+      label: "20% / 80% + Exact Rs.",
+      text: `20% advance payment (Rs. ${advance20.toLocaleString()}) is required before the event to confirm the booking, and the remaining 80% balance (Rs. ${balance80.toLocaleString()}) is payable after the event.`,
+    },
+    {
+      label: "50% Before / 50% After",
+      text: "50% advance payment is required before the event to confirm the booking, and the remaining 50% balance is payable after the event.",
+    },
+  ];
 
   const handleIncrement = (item) => {
     onQtyChange(item, item.quantity + 1);
@@ -54,7 +76,7 @@ const CustomPackageEditor = ({
       {/* Luxury Gradient Header */}
       <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-4 sm:p-6 lg:p-7 relative overflow-hidden border-b border-indigo-900/30">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-500/20 via-transparent to-transparent pointer-events-none" />
-        
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative">
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-amber-500 flex items-center justify-center shadow-lg border border-white/20 shrink-0">
@@ -102,7 +124,7 @@ const CustomPackageEditor = ({
             <p className="text-slate-500 text-xs sm:text-sm mb-8 max-w-md mx-auto">
               Select any item from our catalog or upload bespoke custom fireworks to begin generating your quotation.
             </p>
-            
+
             {/* Quick Steps Guide */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto text-left">
               <div className="bg-slate-50 hover:bg-indigo-50/40 transition-colors rounded-2xl p-4 border border-slate-100">
@@ -129,7 +151,7 @@ const CustomPackageEditor = ({
                 <p className="text-[11px] text-slate-500 leading-normal">Download branded invoice with optional photo gallery.</p>
               </div>
             </div>
-            
+
             <div className="mt-8 flex items-center justify-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm animate-bounce">
               <ArrowDown size={16} />
               <span>Scroll up to browse our fireworks collection</span>
@@ -425,11 +447,10 @@ const CustomPackageEditor = ({
                       className="flex-1 border border-slate-200 rounded-xl px-3 py-2 sm:py-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white font-medium"
                     />
                     <label
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 sm:px-3 sm:py-2.5 transition text-xs font-bold ${
-                        includeEventDate
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 sm:px-3 sm:py-2.5 transition text-xs font-bold ${includeEventDate
                           ? "border-indigo-500 bg-indigo-50 text-indigo-700 shadow-2xs"
                           : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
-                      }`}
+                        }`}
                       title="Include event date on PDF invoice"
                     >
                       <input
@@ -439,11 +460,10 @@ const CustomPackageEditor = ({
                         className="sr-only"
                       />
                       <span
-                        className={`flex h-4 w-4 items-center justify-center rounded-md border transition ${
-                          includeEventDate
+                        className={`flex h-4 w-4 items-center justify-center rounded-md border transition ${includeEventDate
                             ? "border-indigo-600 bg-indigo-600 text-white"
                             : "border-slate-300"
-                        }`}
+                          }`}
                       >
                         {includeEventDate && <Check size={10} />}
                       </span>
@@ -464,7 +484,7 @@ const CustomPackageEditor = ({
                   Payments & Invoice Add-ons
                 </h4>
               </div>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                 <div>
                   <label className="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
@@ -497,13 +517,12 @@ const CustomPackageEditor = ({
               </div>
 
               {/* Toggles */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${
-                    includeBankDetails
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${includeBankDetails
                       ? "border-indigo-500 bg-indigo-50/60 shadow-2xs"
                       : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
+                    }`}
                 >
                   <input
                     type="checkbox"
@@ -512,11 +531,10 @@ const CustomPackageEditor = ({
                     className="sr-only"
                   />
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 transition ${
-                      includeBankDetails
+                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${includeBankDetails
                         ? "border-indigo-600 bg-indigo-600 text-white"
                         : "border-slate-300"
-                    }`}
+                      }`}
                   >
                     {includeBankDetails && <Check size={11} />}
                   </span>
@@ -527,11 +545,10 @@ const CustomPackageEditor = ({
                 </label>
 
                 <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${
-                    includeGallery
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${includeGallery
                       ? "border-purple-500 bg-purple-50/60 shadow-2xs"
                       : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
+                    }`}
                 >
                   <input
                     type="checkbox"
@@ -540,11 +557,10 @@ const CustomPackageEditor = ({
                     className="sr-only"
                   />
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 transition ${
-                      includeGallery
+                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${includeGallery
                         ? "border-purple-600 bg-purple-600 text-white"
                         : "border-slate-300"
-                    }`}
+                      }`}
                   >
                     {includeGallery && <Check size={11} />}
                   </span>
@@ -553,7 +569,93 @@ const CustomPackageEditor = ({
                     <p className="text-[11px] text-slate-500">Include high-res images in PDF export</p>
                   </div>
                 </label>
+
+                <label
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${includePaymentTerms
+                      ? "border-amber-500 bg-amber-50/70 shadow-2xs"
+                      : "border-slate-200 bg-white hover:border-slate-300"
+                    }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={includePaymentTerms}
+                    onChange={(event) => onIncludePaymentTermsChange(event.target.checked)}
+                    className="sr-only"
+                  />
+                  <span
+                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${includePaymentTerms
+                        ? "border-amber-500 bg-amber-500 text-slate-950"
+                        : "border-slate-300"
+                      }`}
+                  >
+                    {includePaymentTerms && <Check size={11} />}
+                  </span>
+                  <div>
+                    <span className="font-bold text-slate-900 text-xs sm:text-sm block leading-tight">Payment Terms / Note</span>
+                    <p className="text-[11px] text-slate-500">Add 20% advance &amp; 80% balance note</p>
+                  </div>
+                </label>
               </div>
+
+              {/* Payment Terms Manual Editor */}
+              {includePaymentTerms && (
+                <div className="mt-3.5 p-3.5 sm:p-4 bg-white rounded-2xl border border-amber-200/80 shadow-2xs space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                      <ClipboardList size={15} className="text-amber-600" />
+                      <span>Payment Terms / Quotation Note</span>
+                    </label>
+                    {netTotal > 0 && (
+                      <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-amber-900 tabular-nums">
+                        <span>20% Advance: Rs. {advance20.toLocaleString()}</span>
+                        <span className="text-amber-400">|</span>
+                        <span>80% Balance: Rs. {balance80.toLocaleString()}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Read-only Example Hint above the field */}
+                  <p className="text-[11px] text-slate-500 m-0 leading-snug bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                    <span className="font-bold text-indigo-700">Example: </span>
+                    20% advance payment is required before the event to confirm the booking, and the remaining 80% balance is payable after the event.
+                  </p>
+
+                  {/* Optional Quick Sample Chips (user clicks if desired; never auto-filled) */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                      Use sample:
+                    </span>
+                    {paymentSamples.map((sample) => (
+                      <button
+                        key={sample.label}
+                        type="button"
+                        onClick={() => onPaymentTermsChange(sample.text)}
+                        className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-100 text-[11px] font-semibold transition active:scale-95"
+                      >
+                        {sample.label}
+                      </button>
+                    ))}
+                    {paymentTerms.trim() && (
+                      <button
+                        type="button"
+                        onClick={() => onPaymentTermsChange("")}
+                        className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 text-[11px] font-semibold inline-flex items-center gap-1 transition ml-auto"
+                      >
+                        <RotateCcw size={11} />
+                        <span>Clear</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <textarea
+                    rows={3}
+                    value={paymentTerms}
+                    onChange={(event) => onPaymentTermsChange(event.target.value)}
+                    placeholder="Type your payment terms or quotation note manually here..."
+                    className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 bg-white focus:ring-2 focus:ring-amber-500 focus:border-transparent leading-relaxed resize-y font-medium"
+                  />
+                </div>
+              )}
 
               {/* Bank Details Preview Box */}
               {includeBankDetails && (

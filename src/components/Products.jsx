@@ -9,6 +9,7 @@ import ProductGrid from "./ProductGrid";
 import CustomPackageEditor from "./CustomPackageEditor";
 import QuoteHistory from "./QuoteHistory";
 import LetterheadGenerator from "./LetterheadGenerator";
+import { sanitizePdfText } from "../utils/letterheadPdf";
 
 const productVariants = {
   hidden: { opacity: 0, scale: 0.95 },
@@ -209,6 +210,8 @@ const Products = () => {
   const [includeGallery, setIncludeGallery] = useState(false);
   const [includeBankDetails, setIncludeBankDetails] = useState(false);
   const [includeEventDate, setIncludeEventDate] = useState(false);
+  const [includePaymentTerms, setIncludePaymentTerms] = useState(false);
+  const [paymentTerms, setPaymentTerms] = useState("");
   const [productSearch, setProductSearch] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [navScrolled, setNavScrolled] = useState(false);
@@ -470,6 +473,8 @@ const Products = () => {
       setInvoiceDate(todayISO);
       setDiscount("");
       setAdvance("");
+      setIncludePaymentTerms(false);
+      setPaymentTerms("");
       setToastData({
         type: 'success',
         title: 'Cart Cleared',
@@ -527,6 +532,10 @@ const Products = () => {
     setIncludeBankDetails(
       typeof bankToggle === "boolean" ? bankToggle : true
     );
+    setIncludePaymentTerms(
+      Boolean(inputs.includePaymentTerms ?? quote.includePaymentTerms)
+    );
+    setPaymentTerms(inputs.paymentTerms ?? quote.paymentTerms ?? "");
 
     setToastData({
       type: 'success',
@@ -996,6 +1005,7 @@ const Products = () => {
     y += 5;
     doc.line(14, y, pageWidth - 14, y);
     y += 8;
+    const totalsTopY = y - 6;
     doc.setFillColor(212, 212, 212);
     doc.rect(pageWidth - 80, y - 6, 65, 10, "F");
     doc.text(`Sub Total: Rs. ${subTotal.toLocaleString()}`, pageWidth - 20, y, {
@@ -1039,6 +1049,63 @@ const Products = () => {
         align: "right",
       }
     );
+    const totalsBottomY = y + 6;
+
+    // Optional Payment Terms / Quotation Note Box
+    const cleanTermsText = includePaymentTerms
+      ? sanitizePdfText(paymentTerms).trim()
+      : "";
+    if (cleanTermsText) {
+      const termsLineHeight = 4.8;
+      const sideBoxWidth = 108; // fits cleanly on left of totals (14mm -> 122mm)
+      const fullBoxWidth = pageWidth - 28;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+
+      const sideLines = doc.splitTextToSize(cleanTermsText, sideBoxWidth - 10);
+      const sideBoxHeight = 11 + sideLines.length * termsLineHeight;
+      const fitsBesideTotals =
+        sideLines.length <= 5 && totalsTopY + sideBoxHeight <= pageHeight - 25;
+
+      const drawTermsBox = (boxX, boxY, boxW, wrappedLines) => {
+        const boxH = 11 + wrappedLines.length * termsLineHeight;
+        doc.setFillColor(244, 247, 252);
+        doc.setDrawColor(214, 222, 234);
+        doc.setLineWidth(0.35);
+        doc.roundedRect(boxX, boxY, boxW, boxH, 2.2, 2.2, "FD");
+
+        // Branded navy left accent bar
+        doc.setFillColor(0, 47, 108);
+        doc.rect(boxX, boxY, 2.2, boxH, "F");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.2);
+        doc.setTextColor(0, 47, 108);
+        doc.text("PAYMENT TERMS", boxX + 6, boxY + 6);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        doc.setTextColor(25, 35, 52);
+        wrappedLines.forEach((line, idx) => {
+          doc.text(line, boxX + 6, boxY + 11.2 + idx * termsLineHeight);
+        });
+      };
+
+      if (fitsBesideTotals) {
+        drawTermsBox(14, totalsTopY, sideBoxWidth, sideLines);
+      } else {
+        const fullLines = doc.splitTextToSize(cleanTermsText, fullBoxWidth - 10);
+        const fullBoxHeight = 11 + fullLines.length * termsLineHeight;
+        let boxY = totalsBottomY + 6;
+        if (boxY + fullBoxHeight > pageHeight - 25) {
+          drawFooter(doc, pageWidth, pageHeight);
+          doc.addPage();
+          if (bgImg) doc.addImage(bgImg, "PNG", 0, 0, pageWidth, pageHeight);
+          boxY = 20;
+        }
+        drawTermsBox(14, boxY, fullBoxWidth, fullLines);
+      }
+    }
 
     drawFooter(doc, pageWidth, pageHeight);
 
@@ -1132,6 +1199,8 @@ const Products = () => {
       eventDate: eventDate || "",
       includeGallery,
       includeBankDetails,
+      includePaymentTerms,
+      paymentTerms,
       inputs: {
         pdfName,
         invoiceTo,
@@ -1140,6 +1209,8 @@ const Products = () => {
         discount,
         advance,
         includeBankDetails,
+        includePaymentTerms,
+        paymentTerms,
       },
       totals: {
         subTotal,
@@ -1484,6 +1555,10 @@ const Products = () => {
               bankDetails={BANK_DETAILS}
               includeGallery={includeGallery}
               onIncludeGalleryChange={setIncludeGallery}
+              includePaymentTerms={includePaymentTerms}
+              onIncludePaymentTermsChange={setIncludePaymentTerms}
+              paymentTerms={paymentTerms}
+              onPaymentTermsChange={setPaymentTerms}
               discount={discount}
               onDiscountChange={setDiscount}
               advance={advance}
