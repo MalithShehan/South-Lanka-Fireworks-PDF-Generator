@@ -44,7 +44,10 @@ const items = [
     image: "/assets/GoldShell.jpg",
     video: "/assets/GoldShell.mp4",
     description: "Classic golden bloom with a smooth, quiet finish.",
-    sizes: [{ size: "4 inch", price: 2400 }],
+    sizes: [
+      { size: "3 inch", price: 1500 },
+      { size: "4 inch", price: 2400 },
+    ],
     hoverColor: "hover:shadow-amber-400/70",
   },
   {
@@ -53,7 +56,10 @@ const items = [
     image: "/assets/PurpleShell.jpg",
     video: "/assets/PurpleShell.mp4",
     description: "Soft purple bursts with a graceful bloom effect.",
-    sizes: [{ size: "4 inch", price: 2400 }],
+    sizes: [
+      { size: "3 inch", price: 1500 },
+      { size: "4 inch", price: 2400 },
+    ],
     hoverColor: "hover:shadow-purple-400/70",
   },
   {
@@ -63,7 +69,10 @@ const items = [
     video: "/assets/CracklingShell.mp4",
     description:
       "Ignites the sky with golden crackles and a shimmering rain effect — perfect for adding dramatic flair to any show.",
-    sizes: [{ size: "4 inch", price: 2400 }],
+    sizes: [
+      { size: "3 inch", price: 1500 },
+      { size: "4 inch", price: 2400 },
+    ],
     hoverColor: "hover:shadow-yellow-400/70",
   },
   {
@@ -72,7 +81,10 @@ const items = [
     image: "/assets/WhiteShell.jpg",
     video: "/assets/WhiteShell.mp4",
     description: "Elegant white bursts with a sparkling finish.",
-    sizes: [{ size: "4 inch", price: 2400 }],
+    sizes: [
+      { size: "3 inch", price: 1500 },
+      { size: "4 inch", price: 2400 },
+    ],
     hoverColor: "hover:shadow-gray-500/70",
   },
   {
@@ -81,7 +93,10 @@ const items = [
     image: "/assets/BlueShell.jpg",
     video: "/assets/BlueShell.mp4",
     description: "Stunning blue bursts with a cool, calming effect.",
-    sizes: [{ size: "4 inch", price: 2400 }],
+    sizes: [
+      { size: "3 inch", price: 1500 },
+      { size: "4 inch", price: 2400 },
+    ],
     hoverColor: "hover:shadow-blue-400/70",
   },
   {
@@ -100,7 +115,10 @@ const items = [
     video: "/assets/MultiColorShell2.mp4",
     description:
       "A vibrant mix of colors bursting in the sky, creating a spectacular visual feast.",
-    sizes: [{ size: "4 inch", price: 2400 }],
+    sizes: [
+      { size: "3 inch", price: 1500 },
+      { size: "4 inch", price: 2400 },
+    ],
     hoverColor: "hover:shadow-pink-400/70",
   },
   {

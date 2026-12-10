@@ -76,7 +76,7 @@ const CustomPackageEditor = ({
       {/* Luxury Gradient Header */}
       <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-4 sm:p-6 lg:p-7 relative overflow-hidden border-b border-indigo-900/30">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-500/20 via-transparent to-transparent pointer-events-none" />
-        
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative">
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-amber-500 flex items-center justify-center shadow-lg border border-white/20 shrink-0">
@@ -124,7 +124,7 @@ const CustomPackageEditor = ({
             <p className="text-slate-500 text-xs sm:text-sm mb-8 max-w-md mx-auto">
               Select any item from our catalog or upload bespoke custom fireworks to begin generating your quotation.
             </p>
-            
+
             {/* Quick Steps Guide */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto text-left">
               <div className="bg-slate-50 hover:bg-indigo-50/40 transition-colors rounded-2xl p-4 border border-slate-100">
@@ -151,7 +151,7 @@ const CustomPackageEditor = ({
                 <p className="text-[11px] text-slate-500 leading-normal">Download branded invoice with optional photo gallery.</p>
               </div>
             </div>
-            
+
             <div className="mt-8 flex items-center justify-center gap-2 text-indigo-600 font-semibold text-xs sm:text-sm animate-bounce">
               <ArrowDown size={16} />
               <span>Scroll up to browse our fireworks collection</span>
@@ -447,11 +447,10 @@ const CustomPackageEditor = ({
                       className="flex-1 border border-slate-200 rounded-xl px-3 py-2 sm:py-2.5 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white font-medium"
                     />
                     <label
-                      className={`flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 sm:px-3 sm:py-2.5 transition text-xs font-bold ${
-                        includeEventDate
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 sm:px-3 sm:py-2.5 transition text-xs font-bold ${includeEventDate
                           ? "border-indigo-500 bg-indigo-50 text-indigo-700 shadow-2xs"
                           : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
-                      }`}
+                        }`}
                       title="Include event date on PDF invoice"
                     >
                       <input
@@ -461,11 +460,10 @@ const CustomPackageEditor = ({
                         className="sr-only"
                       />
                       <span
-                        className={`flex h-4 w-4 items-center justify-center rounded-md border transition ${
-                          includeEventDate
+                        className={`flex h-4 w-4 items-center justify-center rounded-md border transition ${includeEventDate
                             ? "border-indigo-600 bg-indigo-600 text-white"
                             : "border-slate-300"
-                        }`}
+                          }`}
                       >
                         {includeEventDate && <Check size={10} />}
                       </span>
@@ -486,7 +484,7 @@ const CustomPackageEditor = ({
                   Payments & Invoice Add-ons
                 </h4>
               </div>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                 <div>
                   <label className="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
@@ -521,11 +519,10 @@ const CustomPackageEditor = ({
               {/* Toggles */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${
-                    includeBankDetails
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${includeBankDetails
                       ? "border-indigo-500 bg-indigo-50/60 shadow-2xs"
                       : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
+                    }`}
                 >
                   <input
                     type="checkbox"
@@ -534,11 +531,10 @@ const CustomPackageEditor = ({
                     className="sr-only"
                   />
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${
-                      includeBankDetails
+                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${includeBankDetails
                         ? "border-indigo-600 bg-indigo-600 text-white"
                         : "border-slate-300"
-                    }`}
+                      }`}
                   >
                     {includeBankDetails && <Check size={11} />}
                   </span>
@@ -549,11 +545,10 @@ const CustomPackageEditor = ({
                 </label>
 
                 <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${
-                    includeGallery
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${includeGallery
                       ? "border-purple-500 bg-purple-50/60 shadow-2xs"
                       : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
+                    }`}
                 >
                   <input
                     type="checkbox"
@@ -562,11 +557,10 @@ const CustomPackageEditor = ({
                     className="sr-only"
                   />
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${
-                      includeGallery
+                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${includeGallery
                         ? "border-purple-600 bg-purple-600 text-white"
                         : "border-slate-300"
-                    }`}
+                      }`}
                   >
                     {includeGallery && <Check size={11} />}
                   </span>
@@ -577,11 +571,10 @@ const CustomPackageEditor = ({
                 </label>
 
                 <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${
-                    includePaymentTerms
+                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 sm:p-3.5 transition ${includePaymentTerms
                       ? "border-amber-500 bg-amber-50/70 shadow-2xs"
                       : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
+                    }`}
                 >
                   <input
                     type="checkbox"
@@ -590,11 +583,10 @@ const CustomPackageEditor = ({
                     className="sr-only"
                   />
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${
-                      includePaymentTerms
+                    className={`flex h-5 w-5 items-center justify-center rounded-lg border-2 shrink-0 transition ${includePaymentTerms
                         ? "border-amber-500 bg-amber-500 text-slate-950"
                         : "border-slate-300"
-                    }`}
+                      }`}
                   >
                     {includePaymentTerms && <Check size={11} />}
                   </span>
